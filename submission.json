@@ -1,0 +1,59 @@
+{
+ "team": "TBD",
+ "design": "Sparse SNN + event-paced filter bank + two gate-free recurrent networks",
+ "category": "one netlist: hardwired weights + flip-flops, no SRAM",
+ "rtl": [
+  "rtl/neat_decoder.v",
+  "rtl/neat_mem.v",
+  "rtl/neat_fb.v",
+  "rtl/neat_snn.v",
+  "rtl/neat_neuron.v",
+  "rtl/neat_hold.v",
+  "rtl/neat_clkgate.v"
+ ],
+ "clock_period_ns": 200,
+ "utilisation_pct": 20,
+ "pipeline": {
+  "train": "pipeline/run_pipeline.sh train {data_dir}",
+  "generate": "pipeline/run_pipeline.sh generate {session}"
+ },
+ "notes": "Work in progress, not yet submitted. No layout yet.",
+ "sessions": {
+  "indy_20160622_01": {
+   "affine": {
+    "x": [
+     1.2535516254640631e-05,
+     -2.1769866592093205e-05
+    ],
+    "y": [
+     4.290918400984737e-06,
+     -0.0001012831110494062
+    ]
+   }
+  },
+  "indy_20160630_01": {
+   "affine": {
+    "x": [
+     1.3195453067521745e-05,
+     0.0002364777545783119
+    ],
+    "y": [
+     1.5976195399136098e-05,
+     1.7605509836692427e-05
+    ]
+   }
+  },
+  "indy_20170131_02": {
+   "affine": {
+    "x": [
+     8.074836832673656e-06,
+     3.445225288858364e-05
+    ],
+    "y": [
+     5.112790080315352e-06,
+     0.0002920102550134565
+    ]
+   }
+  }
+ }
+}
