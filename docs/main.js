@@ -48,7 +48,7 @@ function replay(R) {
 
 function diagram() {
   const s = $('#diagram'), box = (x, y, w, h, own, a, b) => { el(s, 'rect', { x, y, width: w, height: h, rx: 14, fill: own ? '#d3e3fd' : '#f1f3f4' }); el(s, 'text', { x: x + w / 2, y: y + h / 2 - (b ? 5 : -5), 'text-anchor': 'middle', class: 'strong' }, a); if (b) el(s, 'text', { x: x + w / 2, y: y + h / 2 + 15, 'text-anchor': 'middle', class: 'small' }, b); };
-  const link = d => el(s, 'path', { d, fill: 'none', stroke: '#bdc1c6', 'stroke-width': 1.6 }), rows = [[10, 0, 'Two spiking networks', '80 neurons each'], [92, 0, 'Filter bank', 'smooths the last second'], [174, 1, 'Large memory network', '112 units per layer, about every 24 ms'], [256, 1, 'Small memory network', '96 units per layer, about every 16 ms']];
+  const link = d => el(s, 'path', { d, fill: 'none', stroke: '#bdc1c6', 'stroke-width': 1.6 }), rows = [[10, 0, 'Two spiking networks', '80 neurons each'], [92, 0, 'Filter bank', 'smooths the last second'], [174, 1, 'Large memory network', '112 units per layer, about every 24 ms'], [256, 1, 'Small memory network', '96 units per layer, about every 32 ms']];
   for (const [y, own, a, b] of rows) { const m = y + 32; link(`M130 165C190 165 190 ${m} 250 ${m}`); link(`M540 ${m}C590 ${m} 590 165 640 165`); box(250, y, 290, 64, own, a, b); }
   box(4, 133, 126, 64, 0, 'Spikes', '96 electrodes'); box(640, 133, 196, 64, 0, 'Read-out', 'finger velocity, every 4 ms');
 }
@@ -65,7 +65,7 @@ function dots(id, rows, lo, hi, ticks, dec) {                    // rows: {name,
   }; addEventListener('resize', draw); draw();
 }
 
-fetch('data.json').then(r => r.json()).then(D => {
+fetch('data.json?v=2').then(r => r.json()).then(D => {
   const P = D.parts, f = v => v.toFixed(4); document.querySelectorAll('[data-v]').forEach(e => e.textContent = f(P[e.dataset.v]));
   hero(D.replay); replay(D.replay); diagram();
   const drop = v => `<b>${f(v)}</b><br>${(P.all - v).toFixed(4)} below all parts`;
