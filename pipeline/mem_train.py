@@ -35,7 +35,7 @@ LV = 2. ** (SB - 2); TOP = (2 ** SB - 1) / LV                           # steps 
 D = []
 for s in SESSIONS:
     with np.load(f"{a.data}/{s}.npz") as d:
-        n = int(d["ind_val"][-1]) + 1; X = (d["spikes"][:n] > 0).astype(np.int32); V = d["vel"][:n].astype(np.float32)
+        n = int(d["ind_val"][-1]) + 1; X = (d["spikes"][:n] > 0).astype(np.int32); V = np.asfortranarray(d["vel"][:n], np.float32)  # this layout: float32 means depend on it
     x, e = pace(X, threshold(a.E, X)); x = x.astype(np.float32)
     D.append(dict(X=torch.from_numpy(x), Z=torch.from_numpy((V[e] - V.mean(0)) / V.std(0)), n=len(x), mean=x.mean(0)))
 MU = torch.tensor(np.mean([d["mean"] for d in D], 0).astype(np.float32))
@@ -133,7 +133,7 @@ for step in range(1, a.steps + 1):
         norm = sum((v.grad.flatten(1) ** 2).sum(1) for v in PA.values()).sqrt(); c = (1 / (norm + 1e-6)).clamp(max=1.); lr = opt.param_groups[0]["lr"]
         for v in PA.values(): v.grad.mul_(c.view([1] + [1] * (v.dim() - 1))); v.mul_(1 - lr * a.wd)
         opt.step(); sch.step()
-        m = min(.998, step / (step + 10)); ramp = min(1., max(0., (step / a.steps - .2) / .5)); share = a.sparse * (1 - (1 - ramp) ** 3)
+        m = min(.998, step / (step + 10)); ramp = min(1., max(0., (step / a.steps - .2) / .5)); share = torch.tensor(a.sparse) * (1 - (1 - ramp) ** 3)  # float32, like the weights
         for k in PA: EMA[k].lerp_(PA[k], 1 - m)
         if share > 0:                                                   # the smallest weights go to zero, their share grows until step .7
             if (step % 20 == 0 or not MASK) and step <= .7 * a.steps + 20:
