@@ -1,5 +1,6 @@
 {
- "team": "TBD",
+ "team": "Nahata, UC San Diego",
+ "members": ["Valmik Nahata"],
  "design": "Sparse SNN + event-paced filter bank + two gate-free recurrent networks",
  "category": "one netlist: hardwired weights + flip-flops, no SRAM",
  "rtl": [
@@ -17,41 +18,41 @@
   "train": "pipeline/run_pipeline.sh train {data_dir}",
   "generate": "pipeline/run_pipeline.sh generate {session}"
  },
- "notes": "Work in progress, not yet submitted. No layout yet.",
+ "notes": "Starts from doublemlabs' decoder (Apache-2.0): their spiking networks and one filter bank, retrained, plus two recurrent networks of our own without gates or multipliers. The pipeline takes about 2 to 3 hours on one CPU thread and needs about 3 GB of memory. See README.md.",
  "sessions": {
   "indy_20160622_01": {
    "affine": {
     "x": [
-     1.25355163e-05,
-     -2.17698666e-05
+     1.07697152e-05,
+     3.0887957e-05
     ],
     "y": [
-     4.2909184e-06,
-     -0.000101283111
+     7.4319419e-06,
+     -0.000103208572
     ]
    }
   },
   "indy_20160630_01": {
    "affine": {
     "x": [
-     1.31954531e-05,
-     0.000236477755
+     2.14938799e-05,
+     6.60751518e-05
     ],
     "y": [
-     1.59761954e-05,
-     1.76055098e-05
+     1.84008448e-05,
+     -4.23616585e-06
     ]
    }
   },
   "indy_20170131_02": {
    "affine": {
     "x": [
-     8.07483683e-06,
-     3.44522529e-05
+     9.28699159e-06,
+     0.000111103282
     ],
     "y": [
-     5.11279008e-06,
-     0.000292010255
+     5.60890769e-06,
+     0.000220541264
     ]
    }
   }

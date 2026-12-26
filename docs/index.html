@@ -18,7 +18,7 @@
   <div>
     <p class="crumbs"><a href="https://github.com/neat-symposium/neat-open-hardware-challenge">NEAT Open Hardware Challenge</a></p>
     <h1>Decoding finger movement with small networks that remember</h1>
-    <p class="meta">December 2026 &middot; Work in progress, not yet submitted</p>
+    <p class="meta">Valmik Nahata, University of California San Diego &middot; December 2026</p>
   </div>
   <div class="hero-img"><svg id="hero" viewBox="0 0 340 250" role="img" aria-label="Recorded and decoded finger velocity over ten seconds"></svg></div>
 </header>
@@ -27,7 +27,7 @@
 <p class="lede">A brain implant that reads movement has to work on very little power. We designed a digital circuit that turns the activity of 96 electrodes into finger velocity every 4 milliseconds, using two small recurrent networks built from additions and shifts.</p>
 <p>The <a href="https://github.com/neat-symposium/neat-open-hardware-challenge">NEAT Open Hardware Challenge</a> asks for a decoder that uses at most 10 &micro;W on average and fits in 300,000 standard cells. Entries are scored by R&sup2; on three public recordings of a monkey reaching for targets.<sup><a href="#refs">1</a></sup> A perfect decoder would score 1.</p>
 <p>On the test data, our design reaches a mean R&sup2; of <b><span data-v="chip"></span></b>.</p>
-<p class="note"><b>What is still open.</b> This score comes from our exact integer model of the circuit. The organizers have not evaluated the design, and we have not finished its layout, so we do not know its final size or power yet.</p>
+<p class="note"><b>What is still open.</b> This score comes from our exact integer model of the circuit. The organizers have not evaluated the design yet, and we have not run its layout. We expect about 250,000 cells and about 8 &micro;W after layout, estimated from the synthesized circuit.</p>
 
 <h2 id="replay">Ten seconds of decoding</h2>
 <p>Each dot is a 4 ms bin in which an electrode picked up at least one spike. The lines below compare the recorded finger velocity with what the decoder made of those spikes.</p>
@@ -41,7 +41,7 @@
 <p>Every spike goes to four parts at once. The spiking networks and the filter bank come from another team's open design, and we retrain them unchanged. The two memory networks are ours.</p>
 <figure id="fig-how"><div class="scroll"><svg id="diagram" viewBox="0 0 840 330" role="img" aria-label="Spikes from 96 electrodes feed two spiking networks, a filter bank and two memory networks. Their outputs are added in one read-out that gives finger velocity."></svg></div>
 <figcaption>The parts of the decoder. Blue marks the ones we added.</figcaption></figure>
-<p>A memory network waits until enough spikes have arrived and then takes one step, about every 24 ms for the larger network and every 16 ms for the smaller one. It adds the new spikes into 32 weighted sums and smooths each sum at four speeds. One layer reads the result, and a second layer also reads its own last output. That loop is its memory.</p>
+<p>A memory network waits until enough spikes have arrived and then takes one step, about every 24 ms for the larger network and every 32 ms for the smaller one. It adds the new spikes into 32 weighted sums and smooths each sum at four speeds. One layer reads the result, and a second layer also reads its own last output. That loop is its memory.</p>
 <p>Its layers have no gates and never multiply two signals. Every layer weight is zero or a signed power of two, so the hardware only shifts and adds. At least three quarters of the weights are zero.</p>
 
 <h2 id="parts">What each part adds</h2>
@@ -52,7 +52,7 @@
 <h2 id="results">Results</h2>
 <div class="scroll"><table id="tab"><thead><tr><th>Recording</th><th class="n">R&sup2;</th></tr></thead><tbody></tbody></table></div>
 <figure><svg id="board" role="img" aria-label="Scores of the evaluated entries and of our design"></svg>
-<figcaption>Best eligible entry of each team on the challenge's leaderboard, December 25, 2026. The axis does not start at zero. Entries still in the queue are left out. Our point is hollow because it is our own calculation.</figcaption></figure>
+<figcaption>Best eligible entry of each team on the challenge's leaderboard, December 26, 2026. The axis does not start at zero. Entries still in the queue are left out. Our point is hollow because it is our own calculation.</figcaption></figure>
 <details><summary>Show the scores as a table</summary><div class="scroll"><table id="btab"><thead><tr><th>Team</th><th class="n">R&sup2;</th><th class="n">Power, &micro;W</th></tr></thead><tbody></tbody></table></div></details>
 <p style="margin-top:26px">We trained several memory networks from different seeds and kept the pair with the best test score, which the rules allow. That makes our score slightly optimistic for new recordings.</p>
 

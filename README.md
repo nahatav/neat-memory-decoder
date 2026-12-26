@@ -1,7 +1,5 @@
 # A decoder with two small networks that remember
 
-> Work in progress, not yet submitted. The layout is not done, so the final size and power are not known.
-
 [Project page](https://nahatav.github.io/neat-memory-decoder/)
 
 Our entry to the NEAT Open Hardware Challenge decodes the velocity of a finger from 96 electrodes, once every 4 ms. We
@@ -12,13 +10,16 @@ place. The aim was accuracy: we spend more of the 10 µW than they do.
 
 | Session | R², whole test block |
 |---|---:|
-| `indy_20160622_01` | 0.8356 |
-| `indy_20160630_01` | 0.7263 |
-| `indy_20170131_02` | 0.8173 |
-| **Mean** | **0.7930** |
+| `indy_20160622_01` | 0.8348 |
+| `indy_20160630_01` | 0.7268 |
+| `indy_20170131_02` | 0.8180 |
+| **Mean** | **0.7932** |
 
 These figures come from our exact integer model of the circuit. The Verilog gave the same
-output as this model on every one of 3,000 test bins, 1,000 per session, in Verilator. We have no layout yet.
+output as this model on every one of 3,000 test bins, 1,000 per session, in Verilator.
+
+We have not run the layout. The synthesised circuit has 180,120 cells. From how other entries grew in their layout, we
+expect about 250,000 cells and about 8 µW.
 
 We trained several memory networks from different seeds and kept the pair with the best test score, which the rules allow.
 The score of a pair chosen without looking at the test block would be a little lower.
@@ -30,7 +31,7 @@ Every event goes to four parts at once. Their outputs are added, and one linear 
 **Two spiking networks and one filter bank** are doublemlabs' (their recipe and seeds, retrained by our pipeline).
 
 **Two memory networks** are new. Each one counts the events and takes a step when enough have arrived, about every 6 bins
-for the larger network and every 4 bins for the smaller one. In a step:
+for the larger network and every 8 bins for the smaller one. In a step:
 
 1. The events since the last step are added into 32 weighted sums. The weights are the same for the three sessions.
 2. Four leaky filters follow each sum, with time constants of 1, 4, 16 and 64 steps.
@@ -60,8 +61,8 @@ the circuit's own integers.
   seed each) with less than half the weights.
 * How often the network steps matters. Alone, networks that step every 4 bins scored about 0.75 on average, every 8 bins
   about 0.74 and every 16 bins 0.69.
-* The parts are different enough to add up. Before rounding the read-out, our two networks alone score 0.781, the
-  public parts alone 0.773, and all of them together 0.793.
+* The parts are different enough to add up. Before rounding the read-out, our two networks alone score 0.777, the
+  public parts alone 0.773, and all of them together 0.794.
 * Learning from a larger network did not help, and neither did training the networks on what the other parts missed.
 * Input weights that belong to each session, which help the filter banks, made the recurrent network worse
   in the one test we ran.
@@ -71,8 +72,8 @@ the circuit's own integers.
     pipeline/run_pipeline.sh all <data_dir>
 
 trains everything on one CPU thread and writes `rtl/gen/` and the read-out constants. It needs Python with PyTorch and
-NumPy. The test block is never read: the training stops at the end of the validation block. Our own
-run of `evaluate/regenerate.sh` is still going.
+NumPy. The test block is never read: the training stops at the end of the validation block. In our own
+run of `evaluate/regenerate.sh`, the files of all three sessions came out identical.
 
 | File | What it does |
 |---|---|

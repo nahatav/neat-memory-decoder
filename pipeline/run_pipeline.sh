@@ -19,7 +19,7 @@ SPIKING=(--H 80 --k1 4,5,6 --k2 4,6,8 --steps 6000 --L 512 --chunks 11 --fit tra
 SEEDS1=801,802,803 SEEDS2=811,812,813 KEEP1=0 KEEP2=2 BANK=8
 # the two memory networks are ours
 MEM_A=(--E 6 --h 112 --sparse 0.78 --seed 2)
-MEM_B=(--E 4 --h 96 --sparse 0.75 --seed 1)
+MEM_B=(--E 8 --h 96 --sparse 0.75 --seed 6)
 case "${1:-}" in
   train)
     D="${2:?usage: run_pipeline.sh train <data_dir>}"; M="$B/models"; mkdir -p "$M"

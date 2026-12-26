@@ -5,8 +5,8 @@
 `define NEAT_MEM2_H1 96
 `define NEAT_MEM2_H 96
 `define NEAT_MEM2_HB 5
-`define NEAT_MEM2_AIB 9
-`define NEAT_MEM2_ZB 12
+`define NEAT_MEM2_AIB 10
+`define NEAT_MEM2_ZB 13
 `define NEAT_MEM2_AW1 12
 `define NEAT_MEM2_AW2 12
 `define NEAT_MEM2_M1 3
